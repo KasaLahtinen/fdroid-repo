@@ -1,0 +1,166 @@
+name: Update F-Droid Repository
+
+on:
+  repository_dispatch:
+    types: [publish-apk]
+  workflow_dispatch:
+    inputs:
+      source_repo:
+        description: "Source GitHub repo (owner/name)"
+        required: true
+        default: "KasaLahtinen/Hexagon-Shooter"
+        type: string
+      package_id:
+        description: "Android applicationId"
+        required: true
+        default: "eu.nekrodomos.hexagonshooter"
+        type: string
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        type: string
+      apk_assets_csv:
+        description: "Comma-separated APK asset filenames"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-repo:
+    name: Update & Sign F-Droid Index
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fdroid-repo main
+        uses: actions/checkout@v4
+
+      - name: Resolve dispatch inputs
+        id: meta
+        run: |
+          if [[ "${{ github.event_name }}" == "repository_dispatch" ]]; then
+            echo "source_repo=${{ github.event.client_payload.source_repo }}" >> "$GITHUB_OUTPUT"
+            echo "package_id=${{ github.event.client_payload.package_id }}" >> "$GITHUB_OUTPUT"
+            echo "tag=${{ github.event.client_payload.tag }}" >> "$GITHUB_OUTPUT"
+            ASSETS=$(python3 -c 'import json,sys; print(",".join(json.loads(sys.argv[1])))' '${{ toJson(github.event.client_payload.apk_assets) }}')
+            echo "apk_assets_csv=${ASSETS}" >> "$GITHUB_OUTPUT"
+          else
+            echo "source_repo=${{ inputs.source_repo }}" >> "$GITHUB_OUTPUT"
+            echo "package_id=${{ inputs.package_id }}" >> "$GITHUB_OUTPUT"
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+            echo "apk_assets_csv=${{ inputs.apk_assets_csv }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate F-Droid keystore secrets
+        run: |
+          if [[ -z "${{ secrets.FDROID_KEYSTORE_B64 }}" ]]; then
+            echo "ERROR: FDROID_KEYSTORE_B64 secret is not configured." >&2
+            exit 1
+          fi
+
+      - name: Install fdroidserver, apksigner & QR tooling
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fdroidserver apksigner openjdk-17-jdk-headless python3-qrcode
+
+      - name: Restore existing gh-pages repo & archive state
+        run: |
+          mkdir -p repo archive
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages --depth=1
+            mkdir -p existing_site
+            git archive origin/gh-pages | tar -x -C existing_site
+            if [[ -d existing_site/repo ]]; then
+              cp -a existing_site/repo/. repo/
+            fi
+            if [[ -d existing_site/archive ]]; then
+              cp -a existing_site/archive/. archive/
+            fi
+          fi
+
+      - name: Download release APKs from ${{ steps.meta.outputs.source_repo }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          IFS=',' read -ra ASSETS <<< "${{ steps.meta.outputs.apk_assets_csv }}"
+          for asset in "${ASSETS[@]}"; do
+            gh release download "${{ steps.meta.outputs.tag }}" \
+              --repo "${{ steps.meta.outputs.source_repo }}" \
+              --pattern "$asset" \
+              --dir repo \
+              --clobber
+          done
+
+      - name: Sync Fastlane metadata from tagged source
+        run: |
+          mkdir -p tmp/src
+          curl -fSL "https://api.github.com/repos/${{ steps.meta.outputs.source_repo }}/tarball/${{ steps.meta.outputs.tag }}" \
+            -o tmp/src.tar.gz
+          tar -xzf tmp/src.tar.gz -C tmp/src --strip-components=1
+          if [[ -d tmp/src/fastlane/metadata/android ]]; then
+            python3 scripts/sync_fastlane.py \
+              --package-id "${{ steps.meta.outputs.package_id }}" \
+              --fastlane-dir tmp/src/fastlane/metadata/android \
+              --metadata-root metadata
+          fi
+          rm -rf tmp
+
+      - name: Decode keystore & materialize config.yml
+        id: ks
+        run: |
+          echo "${{ secrets.FDROID_KEYSTORE_B64 }}" | base64 -d > "${RUNNER_TEMP}/fdroid.jks"
+          chmod 600 "${RUNNER_TEMP}/fdroid.jks"
+          FP=$(keytool -list -v -keystore "${RUNNER_TEMP}/fdroid.jks" \
+            -alias "${{ secrets.FDROID_KEY_ALIAS }}" \
+            -storepass "${{ secrets.FDROID_KEYSTORE_PASS }}" \
+            | awk '/SHA256:/ {print $2; exit}')
+          echo "fingerprint=${FP}" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          tpl = Path("config.template.yml").read_text(encoding="utf-8")
+          cfg = (
+              tpl.replace("__KEYSTORE__", os.path.join(os.environ["RUNNER_TEMP"], "fdroid.jks"))
+              .replace("__KEYSTOREPASS__", os.environ["FDROID_KEYSTORE_PASS"])
+              .replace("__KEYALIAS__", os.environ["FDROID_KEY_ALIAS"])
+              .replace("__KEYPASS__", os.environ["FDROID_KEY_PASS"])
+          )
+          Path("config.yml").write_text(cfg, encoding="utf-8")
+          os.chmod("config.yml", 0o600)
+          PY
+        env:
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_ALIAS: ${{ secrets.FDROID_KEY_ALIAS }}
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+
+      - name: Update & sign F-Droid repository index
+        run: |
+          fdroid update --create-metadata --use-date-from-apk --pretty
+          test -f repo/index-v2.json
+          test -f repo/entry.jar
+
+      - name: Assemble GitHub Pages site
+        run: |
+          rm -rf site
+          mkdir -p site
+          cp -a repo site/repo
+          cp -a archive site/archive
+          echo "fdroid.nekrodomos.eu" > site/CNAME
+          touch site/.nojekyll
+          python3 scripts/render_landing_page.py \
+            --index site/repo/index-v2.json \
+            --output site/index.html \
+            --repo-url "https://fdroid.nekrodomos.eu/repo" \
+            --fingerprint "${{ steps.ks.outputs.fingerprint }}"
+
+      - name: Clean up sensitive keystore & config.yml
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/fdroid.jks" config.yml
+
+      - name: Publish site to gh-pages
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          cname: fdroid.nekrodomos.eu
+          keep_files: false

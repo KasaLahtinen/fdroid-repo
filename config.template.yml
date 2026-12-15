@@ -1,0 +1,13 @@
+repo_url: "https://fdroid.nekrodomos.eu/repo"
+repo_name: "nekrodomos.eu F-Droid Repository"
+repo_description: "Official open-source Android releases from nekrodomos.eu"
+archive_url: "https://fdroid.nekrodomos.eu/archive"
+archive_name: "nekrodomos.eu F-Droid Archive"
+archive_description: "Older Android releases from nekrodomos.eu"
+archive_older: 3
+
+keystore: "__KEYSTORE__"
+keystorepass: "__KEYSTOREPASS__"
+repo_keyalias: "__KEYALIAS__"
+keypass: "__KEYPASS__"
+keydname: "CN=nekrodomos.eu F-Droid Repo, O=nekrodomos.eu, C=FI"

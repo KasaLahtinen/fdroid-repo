@@ -1,0 +1,10 @@
+# Generated / secret files
+config.yml
+*.jks
+*.keystore
+repo/
+archive/
+tmp/
+site/
+existing_site/
+__pycache__/
