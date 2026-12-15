@@ -14,7 +14,63 @@
       }
     },
     "address": "https://fdroid.nekrodomos.eu/archive",
-    "timestamp": 1797377910000
+    "timestamp": 1797379107000,
+    "categories": {
+      "Games": {
+        "name": {
+          "en-US": "Games"
+        }
+      }
+    }
   },
-  "packages": {}
+  "packages": {
+    "eu.nekrodomos.hexagonshooter": {
+      "metadata": {
+        "added": 1797377904000,
+        "categories": [
+          "Games"
+        ],
+        "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
+        "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
+        "lastUpdated": 1797379103000,
+        "license": "MIT",
+        "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
+        "webSite": "https://nekrodomos.eu",
+        "authorName": "Kasa Lahtinen",
+        "name": {
+          "en-US": "Hexagon Shooter"
+        },
+        "summary": {
+          "en-US": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive"
+        },
+        "preferredSigner": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+      },
+      "versions": {
+        "500055f50d3e394a043a6418ce2cee6f0d143211f697a821d3345ec18b67541b": {
+          "added": 1797377906000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.0-armeabi-v7a.apk",
+            "sha256": "500055f50d3e394a043a6418ce2cee6f0d143211f697a821d3345ec18b67541b",
+            "size": 31077945
+          },
+          "manifest": {
+            "nativecode": [
+              "armeabi-v7a"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 1001,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
 }

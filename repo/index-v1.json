@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797377913000,
+    "timestamp": 1797379110000,
     "version": 20002,
     "name": "nekrodomos.eu F-Droid Repository",
     "icon": "icon.png",
@@ -18,7 +18,7 @@
         "Games"
       ],
       "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
-      "suggestedVersionCode": "1002",
+      "suggestedVersionCode": "1012",
       "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
       "license": "MIT",
       "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
@@ -26,20 +26,54 @@
       "webSite": "https://nekrodomos.eu",
       "added": 1797377904000,
       "packageName": "eu.nekrodomos.hexagonshooter",
-      "lastUpdated": 1797377906000,
+      "lastUpdated": 1797379103000,
       "localized": {
         "en-US": {
           "description": "Hexagon Shooter is an offline, ad-free, rhythm-driven arcade defense game built with Godot.\n\nFeatures:\n- Radial 3-Ring Shifting: Tap the center or swipe vertically to cycle your 3 concentric hexagonal rings (Inside -> Outside).\n- Outer-Ring Spring Rotation: Tap Left or Right to snap-rotate the outermost ring by 60 degrees and line up the glowing Focus Facet for 2x score and overflow healing.\n- Evolving 5-Tier Procedural Synth: A sample-accurate 64-step sequencer (Am -> F -> C -> G) evolves across 5 intensity tiers (PULSE to OVERDRIVE) as your combo climbs, locking enemy spawns to the beat.\n- Hybrid 2D/3D Overdrive Stage: At x3-x5 multipliers, the arena smoothly shifts into a tilted 3D neon stage while keeping all hitboxes crisp in 2D.\n- Privacy-First: Zero ads, zero trackers, and zero Android permissions required.\n",
           "icon": "icon_CS_aJtZufwmePZHlgN7-XeR0O78T_KigoPYA-0QOLWM=.png",
           "name": "Hexagon Shooter",
           "summary": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive",
-          "whatsNew": "Initial Android release (0.1.0):\n- 3-ring radial color shifting & outer-ring spring rotation\n- Glowing Focus Facet (2x score & overflow heal)\n- 5-tier evolving procedural synthesizer & beat-locked spawning\n- Hybrid 2D/3D Overdrive stage (x3-x5 multipliers)\n- Android touch controls, portrait lock, safe-area HUD, and lifecycle handling\n"
+          "whatsNew": "0.1.1 bugfix release:\n- Fixed Android touch rotation cancellation caused by emulated mouse events (DEVICE_ID_EMULATION)\n- Raised vertical swipe threshold to prevent accidental ring shifts on corner thumb taps\n- Snapped outer ring alignment flush to 0 deg when starting a run from the Main Menu\n"
         }
       }
     }
   ],
   "packages": {
     "eu.nekrodomos.hexagonshooter": [
+      {
+        "added": 1797379102000,
+        "apkName": "hexagon-shooter-0.1.1-arm64-v8a.apk",
+        "hash": "640287140807adada86aa44dd8bd8fb6070207834c873ee60e1b8688bdd23cbd",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "eu.nekrodomos.hexagonshooter",
+        "sig": "b16e29a26c5b349980462eef230b0b24",
+        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
+        "size": 29492789,
+        "targetSdkVersion": 36,
+        "versionCode": 1012,
+        "versionName": "0.1.1"
+      },
+      {
+        "added": 1797379103000,
+        "apkName": "hexagon-shooter-0.1.1-armeabi-v7a.apk",
+        "hash": "1711519439cba64fa74c853ba4bda69bf86c22bb9f2a5c97e127e9733a725ddd",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "armeabi-v7a"
+        ],
+        "packageName": "eu.nekrodomos.hexagonshooter",
+        "sig": "b16e29a26c5b349980462eef230b0b24",
+        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
+        "size": 31077945,
+        "targetSdkVersion": 36,
+        "versionCode": 1011,
+        "versionName": "0.1.1"
+      },
       {
         "added": 1797377904000,
         "apkName": "hexagon-shooter-0.1.0-arm64-v8a.apk",
@@ -55,23 +89,6 @@
         "size": 29492789,
         "targetSdkVersion": 36,
         "versionCode": 1002,
-        "versionName": "0.1.0"
-      },
-      {
-        "added": 1797377906000,
-        "apkName": "hexagon-shooter-0.1.0-armeabi-v7a.apk",
-        "hash": "500055f50d3e394a043a6418ce2cee6f0d143211f697a821d3345ec18b67541b",
-        "hashType": "sha256",
-        "minSdkVersion": 24,
-        "nativecode": [
-          "armeabi-v7a"
-        ],
-        "packageName": "eu.nekrodomos.hexagonshooter",
-        "sig": "b16e29a26c5b349980462eef230b0b24",
-        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
-        "size": 31077945,
-        "targetSdkVersion": 36,
-        "versionCode": 1001,
         "versionName": "0.1.0"
       }
     ]
