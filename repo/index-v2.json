@@ -1,0 +1,110 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "nekrodomos.eu F-Droid Repository"
+    },
+    "description": {
+      "en-US": "Official open-source Android releases from nekrodomos.eu"
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "9496914373c157a4dcc0d2e3d936050c073dff090a86ce1386c514ab8f529383",
+        "size": 683
+      }
+    },
+    "address": "https://fdroid.nekrodomos.eu/repo",
+    "timestamp": 1797377913000,
+    "categories": {
+      "Games": {
+        "name": {
+          "en-US": "Games"
+        }
+      }
+    }
+  },
+  "packages": {
+    "eu.nekrodomos.hexagonshooter": {
+      "metadata": {
+        "added": 1797377904000,
+        "categories": [
+          "Games"
+        ],
+        "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
+        "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
+        "lastUpdated": 1797377906000,
+        "license": "MIT",
+        "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
+        "webSite": "https://nekrodomos.eu",
+        "authorName": "Kasa Lahtinen",
+        "name": {
+          "en-US": "Hexagon Shooter"
+        },
+        "summary": {
+          "en-US": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive"
+        },
+        "description": {
+          "en-US": "Hexagon Shooter is an offline, ad-free, rhythm-driven arcade defense game built with Godot.\n\nFeatures:\n- Radial 3-Ring Shifting: Tap the center or swipe vertically to cycle your 3 concentric hexagonal rings (Inside -> Outside).\n- Outer-Ring Spring Rotation: Tap Left or Right to snap-rotate the outermost ring by 60 degrees and line up the glowing Focus Facet for 2x score and overflow healing.\n- Evolving 5-Tier Procedural Synth: A sample-accurate 64-step sequencer (Am -> F -> C -> G) evolves across 5 intensity tiers (PULSE to OVERDRIVE) as your combo climbs, locking enemy spawns to the beat.\n- Hybrid 2D/3D Overdrive Stage: At x3-x5 multipliers, the arena smoothly shifts into a tilted 3D neon stage while keeping all hitboxes crisp in 2D.\n- Privacy-First: Zero ads, zero trackers, and zero Android permissions required.\n"
+        },
+        "icon": {
+          "en-US": {
+            "name": "/eu.nekrodomos.hexagonshooter/en-US/icon_CS_aJtZufwmePZHlgN7-XeR0O78T_KigoPYA-0QOLWM=.png",
+            "sha256": "092fda26d66e7f099e3d91e580defe5de4743bbf13fca8a0a0f600fb440e2d63",
+            "size": 343574
+          }
+        },
+        "preferredSigner": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+      },
+      "versions": {
+        "42edb36e2b45062f3abc43875f95eaa1b156cf4ecb1f28ee86f58376f35d493f": {
+          "added": 1797377904000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.0-arm64-v8a.apk",
+            "sha256": "42edb36e2b45062f3abc43875f95eaa1b156cf4ecb1f28ee86f58376f35d493f",
+            "size": 29492789
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 1002,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        },
+        "500055f50d3e394a043a6418ce2cee6f0d143211f697a821d3345ec18b67541b": {
+          "added": 1797377906000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.0-armeabi-v7a.apk",
+            "sha256": "500055f50d3e394a043a6418ce2cee6f0d143211f697a821d3345ec18b67541b",
+            "size": 31077945
+          },
+          "manifest": {
+            "nativecode": [
+              "armeabi-v7a"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 1001,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

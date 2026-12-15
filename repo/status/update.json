@@ -1,0 +1,53 @@
+{
+  "/etc/issue.net": "Ubuntu 26.04.1 LTS",
+  "antiFeatures": {},
+  "apksigner": "/usr/bin/apksigner",
+  "archivePolicy0": [],
+  "commandLine": [
+    "/usr/bin/fdroid update",
+    "--create-metadata",
+    "--use-date-from-apk",
+    "--pretty"
+  ],
+  "disabled": [],
+  "endTimestamp": 1797377916391,
+  "failedBuilds": {},
+  "fdroiddata": {
+    "commitId": "dd07c34dbbe8305c4f28612080ff396f1e88adab",
+    "isDirty": false,
+    "modifiedFiles": [],
+    "untrackedFiles": [
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1001.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1002.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/full_description.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/icon.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/short_description.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/title.txt"
+    ]
+  },
+  "jarsigner": "/usr/lib/jvm/default-java/bin/jarsigner",
+  "keytool": "/usr/lib/jvm/default-java/bin/keytool",
+  "needsUpdate": [
+    "eu.nekrodomos.hexagonshooter"
+  ],
+  "noPackages": [
+    "eu.nekrodomos.hexagonshooter"
+  ],
+  "noUpdateCheck": [
+    "eu.nekrodomos.hexagonshooter"
+  ],
+  "stages": {
+    "archive_old_apks archive": 1797377910438,
+    "delete_disabled_builds": 1797377909211,
+    "index.make archive": 1797377910439,
+    "index.make repo": 1797377913865,
+    "prepare_apps archive": 1797377910439,
+    "prepare_apps repo": 1797377913178,
+    "process_apks": 1797377909211,
+    "read_added_date_from_all_apks": 1797377910438,
+    "remove_apks": 1797377910437,
+    "scan_repo_files": 1797377910436
+  },
+  "startTimestamp": 1797377908000,
+  "subcommand": "update"
+}

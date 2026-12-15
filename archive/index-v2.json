@@ -1,0 +1,20 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "nekrodomos.eu F-Droid Archive"
+    },
+    "description": {
+      "en-US": "Older Android releases from nekrodomos.eu"
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "9496914373c157a4dcc0d2e3d936050c073dff090a86ce1386c514ab8f529383",
+        "size": 683
+      }
+    },
+    "address": "https://fdroid.nekrodomos.eu/archive",
+    "timestamp": 1797377910000
+  },
+  "packages": {}
+}

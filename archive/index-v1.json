@@ -1,0 +1,16 @@
+{
+  "repo": {
+    "timestamp": 1797377910000,
+    "version": 20002,
+    "name": "nekrodomos.eu F-Droid Archive",
+    "icon": "icon.png",
+    "description": "Older Android releases from nekrodomos.eu",
+    "address": "https://fdroid.nekrodomos.eu/archive"
+  },
+  "requests": {
+    "install": [],
+    "uninstall": []
+  },
+  "apps": [],
+  "packages": {}
+}
