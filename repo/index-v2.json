@@ -14,7 +14,7 @@
       }
     },
     "address": "https://fdroid.nekrodomos.eu/repo",
-    "timestamp": 1797408638000,
+    "timestamp": 1797415853000,
     "categories": {
       "Games": {
         "name": {
@@ -32,7 +32,7 @@
         ],
         "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
         "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
-        "lastUpdated": 1797406459000,
+        "lastUpdated": 1797415837000,
         "license": "MIT",
         "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
         "webSite": "https://hexagon.nekrodomos.eu",
@@ -87,7 +87,7 @@
           "en-US": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive"
         },
         "description": {
-          "en-US": "Hexagon Shooter is an offline, ad-free, rhythm-driven arcade defense game built with Godot.\n\nFeatures:\n- Radial 3-Ring Shifting: Tap the center or swipe vertically to cycle your 3 concentric hexagonal rings (Inside -> Outside).\n- Outer-Ring Spring Rotation: Tap Left or Right to snap-rotate the outermost ring by 60 degrees and line up the glowing Focus Facet for 2x score and overflow healing.\n- Evolving 5-Tier Procedural Synth: A sample-accurate 64-step sequencer (Am -> F -> C -> G) evolves across 5 intensity tiers (PULSE to OVERDRIVE) as your combo climbs, locking enemy spawns to the beat.\n- Hybrid 2D/3D Overdrive Stage: At x3-x5 multipliers, the arena smoothly shifts into a tilted 3D neon stage while keeping all hitboxes crisp in 2D.\n- Privacy-First: Zero ads, zero trackers, and zero Android permissions required.\n"
+          "en-US": "Hexagon Shooter is an offline, ad-free, rhythm-driven arcade defense game built with Godot.\n\nFeatures:\n- Radial 3-Ring Shifting: Tap the center or swipe vertically to cycle your 3 concentric hexagonal rings (Inside -> Outside).\n- Outer-Ring Spring Rotation: Tap Left or Right to snap-rotate the outermost ring by 60 degrees and line up the glowing Focus Facet for 2x score and overflow healing.\n- Evolving 5-Tier Procedural Synth: A sample-accurate 64-step sequencer (Am -> F -> C -> G) evolves across 5 intensity tiers (PULSE to OVERDRIVE) as your combo climbs, locking enemy spawns to the beat.\n- Hybrid 2D/3D Overdrive Stage: At x3-x5 multipliers, the arena smoothly shifts into a tilted 3D neon stage while keeping all hitboxes crisp in 2D.\n- Privacy-First: Zero ads, zero trackers, offline-first by default; optional browser sign-in & verified global high scores use INTERNET permission only when you opt in.\n"
         },
         "donate": [
           "https://buymeacoffee.com/kasalahtinen"
@@ -102,6 +102,64 @@
         "preferredSigner": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
       },
       "versions": {
+        "c4b9caa7626e1d789f2808a8c104a761fd8f60bb0bcd801104b590b01bc2c97c": {
+          "added": 1797415836000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.7-arm64-v8a.apk",
+            "sha256": "c4b9caa7626e1d789f2808a8c104a761fd8f60bb0bcd801104b590b01bc2c97c",
+            "size": 14632757
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.1.7",
+            "versionCode": 1072,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          }
+        },
+        "2a1fc1cc26ae6e38709cb165584280de2ac98e532b982af4504121ece7e08041": {
+          "added": 1797415837000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.7-armeabi-v7a.apk",
+            "sha256": "2a1fc1cc26ae6e38709cb165584280de2ac98e532b982af4504121ece7e08041",
+            "size": 15730489
+          },
+          "manifest": {
+            "nativecode": [
+              "armeabi-v7a"
+            ],
+            "versionName": "0.1.7",
+            "versionCode": 1071,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              }
+            ]
+          }
+        },
         "b90e34bf5ad5d1f3bb22ef907fad11570c346790bf0e648d2035d6c1ebef9066": {
           "added": 1797406458000,
           "file": {
@@ -115,54 +173,6 @@
             ],
             "versionName": "0.1.6",
             "versionCode": 1062,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
-              ]
-            }
-          }
-        },
-        "d250533ca3a429fa99119fec92b995dc35c7b78e61fc583c1d2c7f433e7493a5": {
-          "added": 1797406459000,
-          "file": {
-            "name": "/hexagon-shooter-0.1.6-armeabi-v7a.apk",
-            "sha256": "d250533ca3a429fa99119fec92b995dc35c7b78e61fc583c1d2c7f433e7493a5",
-            "size": 15365772
-          },
-          "manifest": {
-            "nativecode": [
-              "armeabi-v7a"
-            ],
-            "versionName": "0.1.6",
-            "versionCode": 1061,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
-              ]
-            }
-          }
-        },
-        "38abe697ee6d11ec2dc91f04091f06c84ef82496bb30a3047095b4857960329e": {
-          "added": 1797405208000,
-          "file": {
-            "name": "/hexagon-shooter-0.1.5-arm64-v8a.apk",
-            "sha256": "38abe697ee6d11ec2dc91f04091f06c84ef82496bb30a3047095b4857960329e",
-            "size": 14268040
-          },
-          "manifest": {
-            "nativecode": [
-              "arm64-v8a"
-            ],
-            "versionName": "0.1.5",
-            "versionCode": 1052,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36
