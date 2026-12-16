@@ -10,7 +10,7 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1797380249419,
+  "endTimestamp": 1797383201408,
   "failedBuilds": {},
   "fdroiddata": {
     "commitId": "e79e7e63f27a9393c6352a04712b308acdb65d57",
@@ -21,8 +21,14 @@
       "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1002.txt",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1011.txt",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1012.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1021.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/changelogs/1022.txt",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/featureGraphic.png",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/full_description.txt",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/icon.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/1.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/2.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/3.png",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/short_description.txt",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/title.txt"
     ]
@@ -39,17 +45,17 @@
     "eu.nekrodomos.hexagonshooter"
   ],
   "stages": {
-    "archive_old_apks archive": 1797380242243,
-    "delete_disabled_builds": 1797380239897,
-    "index.make archive": 1797380242244,
-    "index.make repo": 1797380246286,
-    "prepare_apps archive": 1797380242243,
-    "prepare_apps repo": 1797380245399,
-    "process_apks": 1797380239898,
-    "read_added_date_from_all_apks": 1797380242243,
-    "remove_apks": 1797380241807,
-    "scan_repo_files": 1797380241806
+    "archive_old_apks archive": 1797383184483,
+    "delete_disabled_builds": 1797383181083,
+    "index.make archive": 1797383184485,
+    "index.make repo": 1797383198274,
+    "prepare_apps archive": 1797383184484,
+    "prepare_apps repo": 1797383187832,
+    "process_apks": 1797383181083,
+    "read_added_date_from_all_apks": 1797383184483,
+    "remove_apks": 1797383184009,
+    "scan_repo_files": 1797383184008
   },
-  "startTimestamp": 1797380239000,
+  "startTimestamp": 1797383180000,
   "subcommand": "update"
 }
