@@ -49,8 +49,22 @@
     }
     .pkg-id { margin: 0; font-family: monospace; font-size: .8rem; color: var(--muted); }
     .summary { margin: .25rem 0 0; font-size: .92rem; color: #d6def7; }
-    .card-foot { margin-top: auto; padding-top: .5rem; }
+    .card-foot {
+      margin-top: auto; padding-top: .55rem;
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+    }
     .src-link { color: var(--accent); text-decoration: none; font-size: .86rem; }
+    .bmc-link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: #ffdd00; color: #111; border-radius: 999px;
+      padding: .28rem .72rem; font-size: .8rem; font-weight: 700; text-decoration: none;
+    }
+    .bmc-link:hover { filter: brightness(1.06); }
+    .site-foot {
+      margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      color: var(--muted); font-size: .86rem;
+    }
   </style>
 </head>
 <body>
@@ -73,13 +87,17 @@
       <article class="card">
   <div class="card-head">
     <h3>Hexagon Shooter</h3>
-    <span class="badge">v0.1.4</span>
+    <span class="badge">v0.1.5</span>
   </div>
   <p class="pkg-id">eu.nekrodomos.hexagonshooter</p>
   <p class="summary">Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive</p>
-  <div class="card-foot"><a class="src-link" href="https://github.com/KasaLahtinen/Hexagon-Shooter" target="_blank" rel="noopener">Source</a></div>
+  <div class="card-foot"><a class="src-link" href="https://github.com/KasaLahtinen/Hexagon-Shooter" target="_blank" rel="noopener">Source</a><a class="bmc-link" href="https://buymeacoffee.com/kasalahtinen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span>Buy Me a Coffee</span></a></div>
 </article>
     </section>
+    <footer class="site-foot">
+      <span>100% free, ad-free &amp; open-source Android builds.</span>
+      <a class="bmc-link" href="https://buymeacoffee.com/kasalahtinen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span>Buy Me a Coffee</span></a>
+    </footer>
   </main>
 </body>
 </html>
