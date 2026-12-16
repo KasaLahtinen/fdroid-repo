@@ -42,7 +42,17 @@
       display: flex; flex-direction: column; gap: .45rem;
     }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .card-title { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+    .app-icon { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); flex-shrink: 0; }
     .card-head h3 { margin: 0; font-size: 1.1rem; }
+    .shots-strip {
+      display: flex; gap: .45rem; overflow-x: auto; padding: .35rem 0; margin-top: .25rem;
+      scrollbar-width: thin;
+    }
+    .shots-strip img {
+      height: 150px; width: auto; border-radius: 10px; border: 1px solid #263158; display: block;
+    }
+    .card-links { display: flex; gap: .8rem; align-items: center; }
     .badge {
       font-size: .78rem; padding: .15rem .5rem; border-radius: 999px;
       border: 1px solid var(--accent2); color: #ff9bbd;
@@ -86,12 +96,13 @@
     <section class="grid">
       <article class="card">
   <div class="card-head">
-    <h3>Hexagon Shooter</h3>
+    <div class="card-title"><img class="app-icon" src="repo/eu.nekrodomos.hexagonshooter/en-US/icon_CS_aJtZufwmePZHlgN7-XeR0O78T_KigoPYA-0QOLWM=.png" alt="Hexagon Shooter icon"><h3>Hexagon Shooter</h3></div>
     <span class="badge">v0.1.6</span>
   </div>
   <p class="pkg-id">eu.nekrodomos.hexagonshooter</p>
   <p class="summary">Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive</p>
-  <div class="card-foot"><a class="src-link" href="https://github.com/KasaLahtinen/Hexagon-Shooter" target="_blank" rel="noopener">Source</a><a class="bmc-link" href="https://buymeacoffee.com/kasalahtinen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span>Buy Me a Coffee</span></a></div>
+  <div class="shots-strip"><a href="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/1.png" target="_blank" rel="noopener"><img src="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/1.png" alt="Hexagon Shooter screenshot" loading="lazy"></a><a href="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/2.png" target="_blank" rel="noopener"><img src="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/2.png" alt="Hexagon Shooter screenshot" loading="lazy"></a><a href="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/3.png" target="_blank" rel="noopener"><img src="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/3.png" alt="Hexagon Shooter screenshot" loading="lazy"></a><a href="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/4.png" target="_blank" rel="noopener"><img src="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/4.png" alt="Hexagon Shooter screenshot" loading="lazy"></a><a href="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/5.png" target="_blank" rel="noopener"><img src="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/5.png" alt="Hexagon Shooter screenshot" loading="lazy"></a><a href="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/6.png" target="_blank" rel="noopener"><img src="repo/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/6.png" alt="Hexagon Shooter screenshot" loading="lazy"></a></div>
+  <div class="card-foot"><div class="card-links"><a class="src-link" href="https://nekrodomos.eu" target="_blank" rel="noopener">Website</a><a class="src-link" href="https://github.com/KasaLahtinen/Hexagon-Shooter" target="_blank" rel="noopener">Source</a></div><a class="bmc-link" href="https://buymeacoffee.com/kasalahtinen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg><span>Buy Me a Coffee</span></a></div>
 </article>
     </section>
     <footer class="site-foot">

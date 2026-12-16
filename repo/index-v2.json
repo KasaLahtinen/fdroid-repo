@@ -14,7 +14,7 @@
       }
     },
     "address": "https://fdroid.nekrodomos.eu/repo",
-    "timestamp": 1797406481000,
+    "timestamp": 1797407888000,
     "categories": {
       "Games": {
         "name": {
@@ -48,18 +48,33 @@
             "en-US": [
               {
                 "name": "/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/1.png",
-                "sha256": "4ddaf92e2cee56e14709673ff11d47d66f54d327d9dfdb371951693d71efa651",
-                "size": 1090895
+                "sha256": "3c601fbbb40523381111fe856523cc99e8bd16623467719747bf1f49d75e672f",
+                "size": 446403
               },
               {
                 "name": "/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/2.png",
-                "sha256": "441b696345ebcfe4039ceede8dd8b213c06d327c31ed579defae4c38292a4783",
-                "size": 941528
+                "sha256": "fa126dfaca7b393a9b0a12618713452a93b824ef1ad8d25eda5f5672c596bcd9",
+                "size": 527805
               },
               {
                 "name": "/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/3.png",
-                "sha256": "6465dcea146986840262d4c951565967be650e9d711677858c59c99999b62f9c",
-                "size": 878872
+                "sha256": "d9cbb1ab894cbfc369ca619103379e2c9d7c7f87f4e01c89d5d54ccc2d64433a",
+                "size": 565480
+              },
+              {
+                "name": "/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/4.png",
+                "sha256": "60d09969dc0de0e28be6e41ca5ad3546119ec9e9ca74673c680a19a6d7e05c9f",
+                "size": 494533
+              },
+              {
+                "name": "/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/5.png",
+                "sha256": "96645e49bda637510675a565ecb684b21d11a5b2303f3052ce35f31fb6e0b7d0",
+                "size": 554462
+              },
+              {
+                "name": "/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/6.png",
+                "sha256": "c8dc52988ba3cdd6fe654bab9acde27f6cbd0ef6b6959f18803041f7fbd4cb2a",
+                "size": 409371
               }
             ]
           }

@@ -10,10 +10,10 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1797406485317,
+  "endTimestamp": 1797407891304,
   "failedBuilds": {},
   "fdroiddata": {
-    "commitId": "76f17740fa0a2635e3a577d046294a6526ee0555",
+    "commitId": "38a482833844b0b4b690155651cc373937e20beb",
     "isDirty": false,
     "modifiedFiles": [],
     "untrackedFiles": [
@@ -37,6 +37,9 @@
       "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/1.png",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/2.png",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/3.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/4.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/5.png",
+      "metadata/eu.nekrodomos.hexagonshooter/en-US/phoneScreenshots/6.png",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/short_description.txt",
       "metadata/eu.nekrodomos.hexagonshooter/en-US/title.txt"
     ]
@@ -53,17 +56,17 @@
     "eu.nekrodomos.hexagonshooter"
   ],
   "stages": {
-    "archive_old_apks archive": 1797406468380,
-    "delete_disabled_builds": 1797406461815,
-    "index.make archive": 1797406468381,
-    "index.make repo": 1797406481986,
-    "prepare_apps archive": 1797406468381,
-    "prepare_apps repo": 1797406471649,
-    "process_apks": 1797406461815,
-    "read_added_date_from_all_apks": 1797406468379,
-    "remove_apks": 1797406464332,
-    "scan_repo_files": 1797406464332
+    "archive_old_apks archive": 1797407881978,
+    "delete_disabled_builds": 1797407877649,
+    "index.make archive": 1797407881979,
+    "index.make repo": 1797407888980,
+    "prepare_apps archive": 1797407881978,
+    "prepare_apps repo": 1797407884413,
+    "process_apks": 1797407877649,
+    "read_added_date_from_all_apks": 1797407881977,
+    "remove_apks": 1797407878790,
+    "scan_repo_files": 1797407878790
   },
-  "startTimestamp": 1797406461000,
+  "startTimestamp": 1797407877000,
   "subcommand": "update"
 }

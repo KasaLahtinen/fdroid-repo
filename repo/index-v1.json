@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797406481000,
+    "timestamp": 1797407888000,
     "version": 20002,
     "name": "nekrodomos.eu F-Droid Repository",
     "icon": "icon.png",
@@ -37,7 +37,10 @@
           "phoneScreenshots": [
             "1.png",
             "2.png",
-            "3.png"
+            "3.png",
+            "4.png",
+            "5.png",
+            "6.png"
           ],
           "summary": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive",
           "whatsNew": "- Hotfix: replaced deprecated Image.create() with Image.create_empty(1, 1) so the hexagon rings render cleanly in stripped minimal Android release builds (deprecated=no).\n- Fixed 2D facet local-UV scaling so all four neon borders and outer-rim damage notches align cleanly across every ring.\n"
