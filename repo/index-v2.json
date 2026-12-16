@@ -14,7 +14,7 @@
       }
     },
     "address": "https://fdroid.nekrodomos.eu/repo",
-    "timestamp": 1797383198000,
+    "timestamp": 1797399295000,
     "categories": {
       "Games": {
         "name": {
@@ -32,7 +32,7 @@
         ],
         "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
         "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
-        "lastUpdated": 1797383178000,
+        "lastUpdated": 1797399276000,
         "license": "MIT",
         "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
         "webSite": "https://nekrodomos.eu",
@@ -84,6 +84,54 @@
         "preferredSigner": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
       },
       "versions": {
+        "34cba750e80afa3a1c6345226b869770d565c286af1bb1ce1708635eec21faa5": {
+          "added": 1797399275000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.3-arm64-v8a.apk",
+            "sha256": "34cba750e80afa3a1c6345226b869770d565c286af1bb1ce1708635eec21faa5",
+            "size": 27313717
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.1.3",
+            "versionCode": 1032,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        },
+        "12b8d639d20a677115a2bd1a691dd5facc257bbadfdfa542bed03be8911cd726": {
+          "added": 1797399276000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.3-armeabi-v7a.apk",
+            "sha256": "12b8d639d20a677115a2bd1a691dd5facc257bbadfdfa542bed03be8911cd726",
+            "size": 28894777
+          },
+          "manifest": {
+            "nativecode": [
+              "armeabi-v7a"
+            ],
+            "versionName": "0.1.3",
+            "versionCode": 1031,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        },
         "8a3f98215e290ec660baf5b7df9538177325026ced6593afd48f8cffeff84982": {
           "added": 1797383177000,
           "file": {
@@ -97,54 +145,6 @@
             ],
             "versionName": "0.1.2",
             "versionCode": 1022,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
-              ]
-            }
-          }
-        },
-        "7794bc2be6e31527ccb84ad1ec7a441229e217a0ae824298645a7d305cd205d1": {
-          "added": 1797383178000,
-          "file": {
-            "name": "/hexagon-shooter-0.1.2-armeabi-v7a.apk",
-            "sha256": "7794bc2be6e31527ccb84ad1ec7a441229e217a0ae824298645a7d305cd205d1",
-            "size": 28890681
-          },
-          "manifest": {
-            "nativecode": [
-              "armeabi-v7a"
-            ],
-            "versionName": "0.1.2",
-            "versionCode": 1021,
-            "usesSdk": {
-              "minSdkVersion": 24,
-              "targetSdkVersion": 36
-            },
-            "signer": {
-              "sha256": [
-                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
-              ]
-            }
-          }
-        },
-        "640287140807adada86aa44dd8bd8fb6070207834c873ee60e1b8688bdd23cbd": {
-          "added": 1797379102000,
-          "file": {
-            "name": "/hexagon-shooter-0.1.1-arm64-v8a.apk",
-            "sha256": "640287140807adada86aa44dd8bd8fb6070207834c873ee60e1b8688bdd23cbd",
-            "size": 29492789
-          },
-          "manifest": {
-            "nativecode": [
-              "arm64-v8a"
-            ],
-            "versionName": "0.1.1",
-            "versionCode": 1012,
             "usesSdk": {
               "minSdkVersion": 24,
               "targetSdkVersion": 36

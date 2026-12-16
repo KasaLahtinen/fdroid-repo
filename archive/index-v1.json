@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797383184000,
+    "timestamp": 1797399281000,
     "version": 20002,
     "name": "nekrodomos.eu F-Droid Archive",
     "icon": "icon.png",
@@ -18,7 +18,7 @@
         "Games"
       ],
       "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
-      "suggestedVersionCode": "1011",
+      "suggestedVersionCode": "1021",
       "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
       "license": "MIT",
       "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
@@ -26,7 +26,7 @@
       "webSite": "https://nekrodomos.eu",
       "added": 1797377904000,
       "packageName": "eu.nekrodomos.hexagonshooter",
-      "lastUpdated": 1797383178000,
+      "lastUpdated": 1797399276000,
       "localized": {
         "en-US": {
           "name": "Hexagon Shooter"
@@ -36,6 +36,40 @@
   ],
   "packages": {
     "eu.nekrodomos.hexagonshooter": [
+      {
+        "added": 1797383178000,
+        "apkName": "hexagon-shooter-0.1.2-armeabi-v7a.apk",
+        "hash": "7794bc2be6e31527ccb84ad1ec7a441229e217a0ae824298645a7d305cd205d1",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "armeabi-v7a"
+        ],
+        "packageName": "eu.nekrodomos.hexagonshooter",
+        "sig": "b16e29a26c5b349980462eef230b0b24",
+        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
+        "size": 28890681,
+        "targetSdkVersion": 36,
+        "versionCode": 1021,
+        "versionName": "0.1.2"
+      },
+      {
+        "added": 1797379102000,
+        "apkName": "hexagon-shooter-0.1.1-arm64-v8a.apk",
+        "hash": "640287140807adada86aa44dd8bd8fb6070207834c873ee60e1b8688bdd23cbd",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "eu.nekrodomos.hexagonshooter",
+        "sig": "b16e29a26c5b349980462eef230b0b24",
+        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
+        "size": 29492789,
+        "targetSdkVersion": 36,
+        "versionCode": 1012,
+        "versionName": "0.1.1"
+      },
       {
         "added": 1797379103000,
         "apkName": "hexagon-shooter-0.1.1-armeabi-v7a.apk",
