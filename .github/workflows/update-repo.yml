@@ -20,8 +20,14 @@ on:
         required: true
         type: string
       apk_assets_csv:
-        description: "Comma-separated APK asset filenames"
-        required: true
+        description: "Comma-separated APK asset filenames (optional; leave empty to refresh metadata only)"
+        required: false
+        default: ""
+        type: string
+      metadata_ref:
+        description: "Optional git ref for Fastlane metadata sync (defaults to tag)"
+        required: false
+        default: ""
         type: string
 
 concurrency:
@@ -48,11 +54,17 @@ jobs:
             echo "tag=${{ github.event.client_payload.tag }}" >> "$GITHUB_OUTPUT"
             ASSETS=$(python3 -c 'import json,sys; print(",".join(json.loads(sys.argv[1])))' '${{ toJson(github.event.client_payload.apk_assets) }}')
             echo "apk_assets_csv=${ASSETS}" >> "$GITHUB_OUTPUT"
+            echo "metadata_ref=${{ github.event.client_payload.tag }}" >> "$GITHUB_OUTPUT"
           else
             echo "source_repo=${{ inputs.source_repo }}" >> "$GITHUB_OUTPUT"
             echo "package_id=${{ inputs.package_id }}" >> "$GITHUB_OUTPUT"
             echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
             echo "apk_assets_csv=${{ inputs.apk_assets_csv }}" >> "$GITHUB_OUTPUT"
+            MREF="${{ inputs.metadata_ref }}"
+            if [[ -z "$MREF" ]]; then
+              MREF="${{ inputs.tag }}"
+            fi
+            echo "metadata_ref=${MREF}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Validate F-Droid keystore secrets
@@ -83,22 +95,25 @@ jobs:
           fi
 
       - name: Download release APKs from ${{ steps.meta.outputs.source_repo }}
+        if: ${{ steps.meta.outputs.apk_assets_csv != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           IFS=',' read -ra ASSETS <<< "${{ steps.meta.outputs.apk_assets_csv }}"
           for asset in "${ASSETS[@]}"; do
-            gh release download "${{ steps.meta.outputs.tag }}" \
-              --repo "${{ steps.meta.outputs.source_repo }}" \
-              --pattern "$asset" \
-              --dir repo \
-              --clobber
+            if [[ -n "$asset" ]]; then
+              gh release download "${{ steps.meta.outputs.tag }}" \
+                --repo "${{ steps.meta.outputs.source_repo }}" \
+                --pattern "$asset" \
+                --dir repo \
+                --clobber
+            fi
           done
 
-      - name: Sync Fastlane metadata from tagged source
+      - name: Sync Fastlane metadata from ${{ steps.meta.outputs.metadata_ref }}
         run: |
           mkdir -p tmp/src
-          curl -fSL "https://api.github.com/repos/${{ steps.meta.outputs.source_repo }}/tarball/${{ steps.meta.outputs.tag }}" \
+          curl -fSL "https://api.github.com/repos/${{ steps.meta.outputs.source_repo }}/tarball/${{ steps.meta.outputs.metadata_ref }}" \
             -o tmp/src.tar.gz
           tar -xzf tmp/src.tar.gz -C tmp/src --strip-components=1
           if [[ -d tmp/src/fastlane/metadata/android ]]; then

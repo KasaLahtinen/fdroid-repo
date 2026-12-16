@@ -48,7 +48,10 @@ def sync_fastlane(package_id: str, fastlane_dir: Path, metadata_root: Path) -> i
                 if src_sub.is_dir():
                     dst_sub = dst_locale / img_dir
                     dst_sub.mkdir(parents=True, exist_ok=True)
-                    for item in src_sub.iterdir():
+                    for stale in dst_sub.iterdir():
+                        if stale.is_file():
+                            stale.unlink()
+                    for item in sorted(src_sub.iterdir()):
                         if item.is_file():
                             shutil.copy2(item, dst_sub / item.name)
                             copied += 1

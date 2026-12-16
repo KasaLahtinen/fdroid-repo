@@ -75,7 +75,40 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
         name = html.escape(_pick_localized(meta.get("name"), pkg_id))
         summary = html.escape(_pick_localized(meta.get("summary"), "Open-source Android release"))
         source_url = html.escape(str(meta.get("sourceCode", "")))
+        website_url = html.escape(str(meta.get("webSite", "")))
         donate_url = html.escape(_pick_first_url(meta.get("donate")))
+
+        icon_name = ""
+        icon_obj = meta.get("icon")
+        if isinstance(icon_obj, dict):
+            loc_icon = icon_obj.get("en-US") or next(iter(icon_obj.values()), None)
+            if isinstance(loc_icon, dict):
+                icon_name = str(loc_icon.get("name", "")).lstrip("/")
+        icon_html = (
+            f'<img class="app-icon" src="repo/{html.escape(icon_name)}" alt="{name} icon">'
+            if icon_name
+            else ""
+        )
+
+        shots_html = ""
+        shots_obj = meta.get("screenshots")
+        if isinstance(shots_obj, dict):
+            phone_obj = shots_obj.get("phone")
+            if isinstance(phone_obj, dict):
+                loc_shots = phone_obj.get("en-US") or next(iter(phone_obj.values()), None)
+                if isinstance(loc_shots, list) and loc_shots:
+                    thumbs: list[str] = []
+                    for item in loc_shots[:8]:
+                        if isinstance(item, dict) and item.get("name"):
+                            s_path = "repo/" + str(item["name"]).lstrip("/")
+                            s_esc = html.escape(s_path)
+                            thumbs.append(
+                                f'<a href="{s_esc}" target="_blank" rel="noopener">'
+                                f'<img src="{s_esc}" alt="{name} screenshot" loading="lazy"></a>'
+                            )
+                    if thumbs:
+                        shots_html = f'<div class="shots-strip">{"".join(thumbs)}</div>'
+
         versions = pkg_obj.get("versions", {})
         latest_ver = "—"
         latest_code = -1
@@ -90,6 +123,11 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
             if source_url
             else ""
         )
+        web_link = (
+            f'<a class="src-link" href="{website_url}" target="_blank" rel="noopener">Website</a>'
+            if website_url
+            else ""
+        )
         donate_link = (
             f'<a class="bmc-link" href="{donate_url}" target="_blank" rel="noopener">'
             f"{_BMC_CUP_SVG}<span>Buy Me a Coffee</span></a>"
@@ -99,12 +137,13 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
         cards_html.append(
             f"""<article class="card">
   <div class="card-head">
-    <h3>{name}</h3>
+    <div class="card-title">{icon_html}<h3>{name}</h3></div>
     <span class="badge">v{html.escape(latest_ver)}</span>
   </div>
   <p class="pkg-id">{html.escape(pkg_id)}</p>
   <p class="summary">{summary}</p>
-  <div class="card-foot">{source_link}{donate_link}</div>
+  {shots_html}
+  <div class="card-foot"><div class="card-links">{web_link}{source_link}</div>{donate_link}</div>
 </article>"""
         )
 
@@ -153,7 +192,17 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
       display: flex; flex-direction: column; gap: .45rem;
     }}
     .card-head {{ display: flex; justify-content: space-between; align-items: center; gap: .5rem; }}
+    .card-title {{ display: flex; align-items: center; gap: .6rem; min-width: 0; }}
+    .app-icon {{ width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); flex-shrink: 0; }}
     .card-head h3 {{ margin: 0; font-size: 1.1rem; }}
+    .shots-strip {{
+      display: flex; gap: .45rem; overflow-x: auto; padding: .35rem 0; margin-top: .25rem;
+      scrollbar-width: thin;
+    }}
+    .shots-strip img {{
+      height: 150px; width: auto; border-radius: 10px; border: 1px solid #263158; display: block;
+    }}
+    .card-links {{ display: flex; gap: .8rem; align-items: center; }}
     .badge {{
       font-size: .78rem; padding: .15rem .5rem; border-radius: 999px;
       border: 1px solid var(--accent2); color: #ff9bbd;
