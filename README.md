@@ -1,5 +1,7 @@
 # nekrodomos.eu F-Droid Repository
 
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/kasalahtinen)
+
 Official open-source Android releases from **nekrodomos.eu**, served at **`https://fdroid.nekrodomos.eu/repo`**.
 
 ## Subscribe in F-Droid / Obtainium

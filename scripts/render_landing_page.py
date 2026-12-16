@@ -8,6 +8,31 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
+DEFAULT_DONATE_URL = "https://buymeacoffee.com/kasalahtinen"
+
+_BMC_CUP_SVG = (
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" '
+    'stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+    'stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/>'
+    '<path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>'
+    '<line x1="6" x2="6" y1="2" y2="4"/>'
+    '<line x1="10" x2="10" y1="2" y2="4"/>'
+    '<line x1="14" x2="14" y1="2" y2="4"/>'
+    "</svg>"
+)
+
+
+def _pick_first_url(val: object) -> str:
+    """Extract the first non-empty URL string from a string or list metadata field."""
+    if isinstance(val, str):
+        return val.strip()
+    if isinstance(val, list):
+        for item in val:
+            if isinstance(item, str) and item.strip():
+                return item.strip()
+    return ""
+
 
 def _pick_localized(val: object, default: str = "") -> str:
     if isinstance(val, str):
@@ -50,6 +75,7 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
         name = html.escape(_pick_localized(meta.get("name"), pkg_id))
         summary = html.escape(_pick_localized(meta.get("summary"), "Open-source Android release"))
         source_url = html.escape(str(meta.get("sourceCode", "")))
+        donate_url = html.escape(_pick_first_url(meta.get("donate")))
         versions = pkg_obj.get("versions", {})
         latest_ver = "—"
         latest_code = -1
@@ -64,6 +90,12 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
             if source_url
             else ""
         )
+        donate_link = (
+            f'<a class="bmc-link" href="{donate_url}" target="_blank" rel="noopener">'
+            f"{_BMC_CUP_SVG}<span>Buy Me a Coffee</span></a>"
+            if donate_url
+            else ""
+        )
         cards_html.append(
             f"""<article class="card">
   <div class="card-head">
@@ -72,7 +104,7 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
   </div>
   <p class="pkg-id">{html.escape(pkg_id)}</p>
   <p class="summary">{summary}</p>
-  <div class="card-foot">{source_link}</div>
+  <div class="card-foot">{source_link}{donate_link}</div>
 </article>"""
         )
 
@@ -128,8 +160,22 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
     }}
     .pkg-id {{ margin: 0; font-family: monospace; font-size: .8rem; color: var(--muted); }}
     .summary {{ margin: .25rem 0 0; font-size: .92rem; color: #d6def7; }}
-    .card-foot {{ margin-top: auto; padding-top: .5rem; }}
+    .card-foot {{
+      margin-top: auto; padding-top: .55rem;
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+    }}
     .src-link {{ color: var(--accent); text-decoration: none; font-size: .86rem; }}
+    .bmc-link {{
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: #ffdd00; color: #111; border-radius: 999px;
+      padding: .28rem .72rem; font-size: .8rem; font-weight: 700; text-decoration: none;
+    }}
+    .bmc-link:hover {{ filter: brightness(1.06); }}
+    .site-foot {{
+      margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      color: var(--muted); font-size: .86rem;
+    }}
   </style>
 </head>
 <body>
@@ -150,6 +196,10 @@ def render_page(index_path: Path, out_path: Path, repo_url: str, fingerprint: st
     <section class="grid">
       {cards_block}
     </section>
+    <footer class="site-foot">
+      <span>100% free, ad-free &amp; open-source Android builds.</span>
+      <a class="bmc-link" href="{html.escape(DEFAULT_DONATE_URL)}" target="_blank" rel="noopener">{_BMC_CUP_SVG}<span>Buy Me a Coffee</span></a>
+    </footer>
   </main>
 </body>
 </html>
