@@ -14,7 +14,7 @@
       }
     },
     "address": "https://fdroid.nekrodomos.eu/archive",
-    "timestamp": 1797399281000,
+    "timestamp": 1797401184000,
     "categories": {
       "Games": {
         "name": {
@@ -32,7 +32,7 @@
         ],
         "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
         "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
-        "lastUpdated": 1797399276000,
+        "lastUpdated": 1797401177000,
         "license": "MIT",
         "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
         "webSite": "https://nekrodomos.eu",
@@ -46,6 +46,54 @@
         "preferredSigner": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
       },
       "versions": {
+        "12b8d639d20a677115a2bd1a691dd5facc257bbadfdfa542bed03be8911cd726": {
+          "added": 1797399276000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.3-armeabi-v7a.apk",
+            "sha256": "12b8d639d20a677115a2bd1a691dd5facc257bbadfdfa542bed03be8911cd726",
+            "size": 28894777
+          },
+          "manifest": {
+            "nativecode": [
+              "armeabi-v7a"
+            ],
+            "versionName": "0.1.3",
+            "versionCode": 1031,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        },
+        "8a3f98215e290ec660baf5b7df9538177325026ced6593afd48f8cffeff84982": {
+          "added": 1797383177000,
+          "file": {
+            "name": "/hexagon-shooter-0.1.2-arm64-v8a.apk",
+            "sha256": "8a3f98215e290ec660baf5b7df9538177325026ced6593afd48f8cffeff84982",
+            "size": 27309621
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.1.2",
+            "versionCode": 1022,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb"
+              ]
+            }
+          }
+        },
         "7794bc2be6e31527ccb84ad1ec7a441229e217a0ae824298645a7d305cd205d1": {
           "added": 1797383178000,
           "file": {
