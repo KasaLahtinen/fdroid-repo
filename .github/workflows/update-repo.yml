@@ -24,6 +24,10 @@ on:
         required: true
         type: string
 
+concurrency:
+  group: update-fdroid-repo
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -33,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout fdroid-repo main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve dispatch inputs
         id: meta
