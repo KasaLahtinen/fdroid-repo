@@ -14,7 +14,7 @@
       }
     },
     "address": "https://fdroid.nekrodomos.eu/archive",
-    "timestamp": 1797407881000,
+    "timestamp": 1797408630000,
     "categories": {
       "Games": {
         "name": {
@@ -35,7 +35,7 @@
         "lastUpdated": 1797406459000,
         "license": "MIT",
         "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
-        "webSite": "https://nekrodomos.eu",
+        "webSite": "https://hexagon.nekrodomos.eu",
         "authorName": "Kasa Lahtinen",
         "name": {
           "en-US": "Hexagon Shooter"

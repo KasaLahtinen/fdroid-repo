@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797407881000,
+    "timestamp": 1797408630000,
     "version": 20002,
     "name": "nekrodomos.eu F-Droid Archive",
     "icon": "icon.png",
@@ -24,7 +24,7 @@
       "license": "MIT",
       "sourceCode": "https://github.com/KasaLahtinen/Hexagon-Shooter",
       "summary": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive",
-      "webSite": "https://nekrodomos.eu",
+      "webSite": "https://hexagon.nekrodomos.eu",
       "added": 1797377904000,
       "packageName": "eu.nekrodomos.hexagonshooter",
       "lastUpdated": 1797406459000,
