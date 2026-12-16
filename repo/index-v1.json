@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1797423822000,
+    "timestamp": 1797450711000,
     "version": 20002,
     "name": "nekrodomos.eu F-Droid Repository",
     "icon": "icon.png",
@@ -18,7 +18,7 @@
         "Games"
       ],
       "changelog": "https://github.com/KasaLahtinen/Hexagon-Shooter/releases",
-      "suggestedVersionCode": "1082",
+      "suggestedVersionCode": "1092",
       "donate": "https://buymeacoffee.com/kasalahtinen",
       "issueTracker": "https://github.com/KasaLahtinen/Hexagon-Shooter/issues",
       "license": "MIT",
@@ -27,7 +27,7 @@
       "webSite": "https://hexagon.nekrodomos.eu",
       "added": 1797377904000,
       "packageName": "eu.nekrodomos.hexagonshooter",
-      "lastUpdated": 1797423803000,
+      "lastUpdated": 1797450694000,
       "localized": {
         "en-US": {
           "description": "Hexagon Shooter is an offline, ad-free, rhythm-driven arcade defense game built with Godot.\n\nFeatures:\n- Radial 3-Ring Shifting: Tap the center or swipe vertically to cycle your 3 concentric hexagonal rings (Inside -> Outside).\n- Outer-Ring Spring Rotation: Tap Left or Right to snap-rotate the outermost ring by 60 degrees and line up the glowing Focus Facet for 2x score and overflow healing.\n- Evolving 5-Tier Procedural Synth: A sample-accurate 64-step sequencer (Am -> F -> C -> G) evolves across 5 intensity tiers (PULSE to OVERDRIVE) as your combo climbs, locking enemy spawns to the beat.\n- Hybrid 2D/3D Overdrive Stage: At x3-x5 multipliers, the arena smoothly shifts into a tilted 3D neon stage while keeping all hitboxes crisp in 2D.\n- Privacy-First: Zero ads, zero trackers, offline-first by default; optional browser sign-in & verified global high scores use INTERNET permission only when you opt in.\n",
@@ -43,13 +43,59 @@
             "6.png"
           ],
           "summary": "Rhythm-driven arcade hexagon defender with evolving synth and 2D/3D overdrive",
-          "whatsNew": "- Improved GitHub OAuth sign-in with cross-device pairing (scores.nekrodomos.eu/pair), live countdown, and explicit Open on This Device / Copy Code / New Code actions.\n- Added unified in-app Bug Report & Feedback modal under Main Menu -> About (authenticated direct submission to GitHub Issues with optional non-PII diagnostics, plus Open on GitHub fallback).\n"
+          "whatsNew": "- Added JSON theme soundtracks (Cyberpunk, Synthwave, Pastel) with distinct per-theme procedural music profiles.\n- Added score-driven energized neon arena border scaling across 500 / 1,500 / 3,500 / 7,500+ milestones with beat pulses and traveling chase arcs.\n- Replaced the tiny 2x Focus label with a bold double-chevron gold crown in 2D and a matching extruded 3D outer-edge V-chevron crest.\n- Rebalanced the Shield power-up into Core Heal (restores inner rings strictly below the outermost survivi"
         }
       }
     }
   ],
   "packages": {
     "eu.nekrodomos.hexagonshooter": [
+      {
+        "added": 1797450694000,
+        "apkName": "hexagon-shooter-0.1.9-arm64-v8a.apk",
+        "hash": "0b18283885efdd0fc9e7fb0937e70fe14b3de16e162a8c396b5855933fbcd013",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "eu.nekrodomos.hexagonshooter",
+        "sig": "b16e29a26c5b349980462eef230b0b24",
+        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
+        "size": 14661678,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ]
+        ],
+        "versionCode": 1092,
+        "versionName": "0.1.9"
+      },
+      {
+        "added": 1797450694000,
+        "apkName": "hexagon-shooter-0.1.9-armeabi-v7a.apk",
+        "hash": "1cf822831f4c4d0f335b9399ac55b8e5e63cfba0b23e44586587184fd6be8c2f",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "nativecode": [
+          "armeabi-v7a"
+        ],
+        "packageName": "eu.nekrodomos.hexagonshooter",
+        "sig": "b16e29a26c5b349980462eef230b0b24",
+        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
+        "size": 15759410,
+        "targetSdkVersion": 36,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ]
+        ],
+        "versionCode": 1091,
+        "versionName": "0.1.9"
+      },
       {
         "added": 1797423803000,
         "apkName": "hexagon-shooter-0.1.8-arm64-v8a.apk",
@@ -72,52 +118,6 @@
         ],
         "versionCode": 1082,
         "versionName": "0.1.8"
-      },
-      {
-        "added": 1797423803000,
-        "apkName": "hexagon-shooter-0.1.8-armeabi-v7a.apk",
-        "hash": "06790ebb3029f5d64290434d76ee613cfd476552f139539fc05d52e9df75f0f8",
-        "hashType": "sha256",
-        "minSdkVersion": 24,
-        "nativecode": [
-          "armeabi-v7a"
-        ],
-        "packageName": "eu.nekrodomos.hexagonshooter",
-        "sig": "b16e29a26c5b349980462eef230b0b24",
-        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
-        "size": 15742777,
-        "targetSdkVersion": 36,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ]
-        ],
-        "versionCode": 1081,
-        "versionName": "0.1.8"
-      },
-      {
-        "added": 1797415836000,
-        "apkName": "hexagon-shooter-0.1.7-arm64-v8a.apk",
-        "hash": "c4b9caa7626e1d789f2808a8c104a761fd8f60bb0bcd801104b590b01bc2c97c",
-        "hashType": "sha256",
-        "minSdkVersion": 24,
-        "nativecode": [
-          "arm64-v8a"
-        ],
-        "packageName": "eu.nekrodomos.hexagonshooter",
-        "sig": "b16e29a26c5b349980462eef230b0b24",
-        "signer": "d23e5442024c6eb3da9e3551e14c2e427807d1a645077daa64be715436bc3cdb",
-        "size": 14632757,
-        "targetSdkVersion": 36,
-        "uses-permission": [
-          [
-            "android.permission.INTERNET",
-            null
-          ]
-        ],
-        "versionCode": 1072,
-        "versionName": "0.1.7"
       }
     ]
   }
